@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 
 import { type FormState, schedule } from "./actions";
+import styles from "./schedule-form.module.css";
 
 const empty: FormState = { error: null, values: {} };
 
@@ -19,14 +20,21 @@ export function ScheduleForm({
   const { values } = state;
 
   return (
-    <form action={action} className="form">
-      <label>
+    <form action={action} className={styles.form}>
+      <label className={styles.field}>
         Name
-        <input name="name" required autoComplete="off" defaultValue={values.name} />
+        <input
+          className={styles.control}
+          name="name"
+          required
+          autoComplete="off"
+          defaultValue={values.name}
+        />
       </label>
-      <label>
+      <label className={styles.field}>
         Email
         <input
+          className={styles.control}
           name="email"
           type="email"
           required
@@ -35,28 +43,45 @@ export function ScheduleForm({
           defaultValue={values.email}
         />
       </label>
-      <label>
-        Time (UTC)
-        <input name="slotTime" type="datetime-local" required defaultValue={values.slotTime} />
+      <label className={styles.field}>
+        Time
+        <input
+          className={styles.control}
+          name="slotTime"
+          type="datetime-local"
+          required
+          defaultValue={values.slotTime}
+        />
       </label>
-      <label>
+      <label className={styles.field}>
         Type
-        <select name="slotType" defaultValue={values.slotType ?? "onsite"}>
-          <option value="onsite">On site</option>
+        <select
+          className={styles.control}
+          name="slotType"
+          defaultValue={values.slotType ?? "onsite"}
+        >
+          <option value="onsite">Onsite</option>
           <option value="phone">Phone</option>
           {videoSlots && <option value="video">Video</option>}
         </select>
       </label>
       {candidateNotes && (
-        <label className="wide">
+        <label className={`${styles.field} ${styles.wide}`}>
           Notes
-          <input name="notes" autoComplete="off" defaultValue={values.notes} />
+          <input
+            className={styles.control}
+            name="notes"
+            autoComplete="off"
+            defaultValue={values.notes}
+          />
         </label>
       )}
-      <button type="submit" disabled={pending}>
-        {pending ? "Scheduling" : "Schedule"}
-      </button>
-      {state.error && <p className="error wide">{state.error}</p>}
+      {state.error && <p className={`${styles.error} ${styles.wide}`}>{state.error}</p>}
+      <div className={`${styles.actions} ${styles.wide}`}>
+        <button className={styles.button} type="submit" disabled={pending}>
+          {pending ? "Scheduling…" : "Schedule interview"}
+        </button>
+      </div>
     </form>
   );
 }
