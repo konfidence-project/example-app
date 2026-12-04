@@ -14,7 +14,6 @@ jobs:
       contents: read
       pull-requests: read
       statuses: read
-    # ci/dependabot-merge; pinned to the current branch commit for safe evaluation.
-    uses: konfidence-project/.github/.github/workflows/dependabot-automerge.yaml@838f55ddfd88f3c7837bb6246fb9f8dad496185a
+    uses: konfidence-project/.github/.github/workflows/dependabot-automerge.yaml@42f188dbf51167f044e6565746d100934779c5ac # Merged post-CI workflow (.github#128)
     secrets:
       KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY: ${{ secrets.KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY }}
