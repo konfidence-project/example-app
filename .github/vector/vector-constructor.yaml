@@ -1,5 +1,10 @@
 # Assembles a release vector that pins the published component versions, so a
 # quickstart can deploy the vector directly instead of assembling it on-cluster.
+#
+# web-static has the artifact type s3.konfidence.cloud, so every landscape
+# needs the static content deployer and a DeploymentTarget for that type.
+#
+# web and web-static come from one build and must have the same version.
 # ${REGISTRY} and ${VERSION} are expanded from the environment by
 # `kden vector push` (see .github/workflows/publish.yaml).
 components:
@@ -13,6 +18,12 @@ components:
         version: ${VERSION}
       - name: interviews
         componentName: github.com/konfidence-project/example-app/interviews
+        version: ${VERSION}
+      - name: web
+        componentName: github.com/konfidence-project/example-app/web
+        version: ${VERSION}
+      - name: web-static
+        componentName: github.com/konfidence-project/example-app/web-static
         version: ${VERSION}
     resources:
       - name: cloud-konfidence-vector-config

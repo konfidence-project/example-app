@@ -32,11 +32,9 @@ One `next build` produces two OCM components with the same version:
 - `web-static`: the files under `/_next/static`, which a static content
   deployer uploads to a bucket (`s3.konfidence.cloud`).
 
-The vectors that include them are `.github/vector/vector-constructor.web.yaml`
-and, for a landscape without a static content deployer,
-`.github/vector/vector-constructor.web-compute.yaml`. The frontend is not part
-of the default pipeline or the quickstart. Publish it with
-`WITH_WEB=1 ./hack/local-dev/02-pipeline.sh`.
+The published vector `.github/vector/vector-constructor.yaml` includes both, so
+every landscape needs the static content deployer. CI always publishes the
+frontend. Locally it is opt-in: `WITH_WEB=1 ./hack/local-dev/02-pipeline.sh`.
 
 `packages/next-devtools` is a demo of what a framework integration for
 Konfidence could look like: server helpers that resolve services per vector,
@@ -184,7 +182,8 @@ Or in CI: the `Publish` workflow (`.github/workflows/publish.yaml`,
 `workflow_dispatch`) publishes to `ghcr.io/<owner>/example-app` using the repo's
 `GITHUB_TOKEN`, with `VERSION=0.1.0-<shortsha>`. It also assembles a release
 **vector** (`.github/vector/vector-constructor.yaml`) that pins the just-published
-component versions, so a quickstart can deploy the vector directly.
+component versions, including the frontend, so a quickstart can deploy the
+vector directly.
 
 ## Notes
 
