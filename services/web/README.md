@@ -60,7 +60,7 @@ The image always contains the static files too. Which runtime answers `/_next/st
 
 | Vector                                               | `/_next/static` comes from             |
 | ---------------------------------------------------- | -------------------------------------- |
-| `.github/vector/vector-constructor.web.yaml`         | the bucket, filled from `web-static`   |
+| `.github/vector/vector-constructor.yaml`             | the bucket, filled from `web-static`   |
 | `.github/vector/vector-constructor.web-compute.yaml` | the Next.js server, from its own image |
 
 ## Routing

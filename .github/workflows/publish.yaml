@@ -84,6 +84,9 @@ jobs:
         env:
           REGISTRY: ${{ env.REGISTRY }}
           VERSION: ${{ steps.ver.outputs.version }}
+          # Builds the Next.js frontend too; hermit provides Node.js and pnpm.
+          WITH_WEB: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
         run: ./hack/local-dev/02-pipeline.sh
 
       # Assemble a release vector pinning the components just published, so a

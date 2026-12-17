@@ -1,7 +1,7 @@
 # The example vector with the Next.js frontend, without web-static. The web
 # image contains the /_next/static files too, so the Next.js server answers
 # that path itself and no static content deployer is needed. The routing in
-# front must then send /_next/static to web. See vector-constructor.web.yaml
+# front must then send /_next/static to web. See vector-constructor.yaml
 # for the full vector.
 # ${REGISTRY} and ${VERSION} are expanded from the environment by `kden vector push`.
 components:
