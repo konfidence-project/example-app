@@ -56,12 +56,7 @@ The script:
 
 `next.config.ts` turns `VERSION` into the Next.js deployment id. Next.js writes it into the page and onto every static file URL, so a browser tab that meets a server of another build reloads instead of mixing two builds.
 
-The image always contains the static files too. Which runtime answers `/_next/static` is decided by the routing in front of the app, not by the image:
-
-| Vector                                               | `/_next/static` comes from             |
-| ---------------------------------------------------- | -------------------------------------- |
-| `.github/vector/vector-constructor.yaml`             | the bucket, filled from `web-static`   |
-| `.github/vector/vector-constructor.web-compute.yaml` | the Next.js server, from its own image |
+The image contains the static files too, but the routing in front sends `/_next/static` to the bucket that the static content deployer fills from `web-static`.
 
 ## Routing
 

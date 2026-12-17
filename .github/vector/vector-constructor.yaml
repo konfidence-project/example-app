@@ -1,10 +1,8 @@
 # Assembles a release vector that pins the published component versions, so a
 # quickstart can deploy the vector directly instead of assembling it on-cluster.
 #
-# web-static has the artifact type s3.konfidence.cloud. A landscape needs the
-# static content deployer and a DeploymentTarget for that type, otherwise the
-# vector never becomes ready. Use vector-constructor.web-compute.yaml where
-# that deployer is not installed.
+# web-static has the artifact type s3.konfidence.cloud, so every landscape
+# needs the static content deployer and a DeploymentTarget for that type.
 #
 # web and web-static come from one build and must have the same version.
 # ${REGISTRY} and ${VERSION} are expanded from the environment by

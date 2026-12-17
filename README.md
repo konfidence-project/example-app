@@ -33,8 +33,7 @@ One `next build` produces two OCM components with the same version:
   deployer uploads to a bucket (`s3.konfidence.cloud`).
 
 The published vector `.github/vector/vector-constructor.yaml` includes both, so
-a landscape needs a static content deployer. For a landscape without one, use
-`.github/vector/vector-constructor.web-compute.yaml`. CI always publishes the
+every landscape needs the static content deployer. CI always publishes the
 frontend. Locally it is opt-in: `WITH_WEB=1 ./hack/local-dev/02-pipeline.sh`.
 
 `packages/next-devtools` is a demo of what a framework integration for
